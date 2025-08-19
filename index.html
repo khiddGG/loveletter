@@ -32,9 +32,34 @@
     <div class="reset">
       <button id="open">Open</button>
       <button id="reset">Close</button>
+       <div class="author-note">Letter by Samael</div>
     </div>
+
+    <!-- Background music -->
+    <audio id="bg-music" autoplay loop>
+      <source src="bg.mp3" type="audio/mpeg" />
+    </audio>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
     <script src="love letter 2.js"></script>
+
+    <script>
+      const music = document.getElementById("bg-music");
+      const openBtn = document.getElementById("open");
+
+      // Try to autoplay when page loads
+      window.addEventListener("load", () => {
+        music.play().catch(() => {
+          console.log("Autoplay blocked. Waiting for user interaction...");
+        });
+      });
+
+      // Ensure music starts when "Open" button is clicked
+      openBtn.addEventListener("click", () => {
+        if (music.paused) {
+          music.play();
+        }
+      });
+    </script>
   </body>
 </html>
